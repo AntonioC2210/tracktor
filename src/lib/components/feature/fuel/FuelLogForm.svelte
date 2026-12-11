@@ -1,5 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { goto } from '$app/navigation';
+  import { withBase } from '#lib/utils';
   import * as Form from '#ui/form/index.js';
   import Button from '#ui/button/button.svelte';
   import FormLabel from '#appui/FormLabel.svelte';
@@ -56,7 +58,9 @@
         if (res.status == 'OK') {
           toast.success(data?.id ? fuel_toast_updated() : fuel_toast_saved());
           sf.attachment = undefined;
+          const fromMobile = page.url.searchParams.get('add') === '1' && !data?.id;
           sheetStore.closeSheet(() => fuelLogStore.reloadFuelLogs());
+          if (fromMobile) goto(withBase('/mobile'));
         } else {
           toast.error(`${fuel_toast_error_prefix()}${res.error}`);
         }
@@ -222,7 +226,7 @@
       </Button>
     </div>
 
-    {#if isPast}
+    <div class:hidden={!isPast}>
       <Form.Field {form} name="date" class="w-full">
         <Form.Control>
           {#snippet children({ props })}
@@ -232,7 +236,7 @@
         </Form.Control>
         <Form.FieldErrors />
       </Form.Field>
-    {/if}
+    </div>
 
     <SubmitButton processing={sf.processing} class="w-full">Salva</SubmitButton>
   </fieldset>
