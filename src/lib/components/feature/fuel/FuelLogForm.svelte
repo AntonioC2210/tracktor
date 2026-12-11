@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import * as Form from '#ui/form/index.js';
   import Button from '#ui/button/button.svelte';
   import FormLabel from '#appui/FormLabel.svelte';
@@ -79,6 +80,24 @@
     formData.update((fd: any) => ({ ...fd, filled: !fd.filled }));
   }
 
+  // Campi numerici in ordine: importo, litri, contachilometri
+  const FIELD_IDS = ['fuel-cost', 'fuel-litres', 'fuel-odometer'];
+  function focusField(index: number) {
+    document.getElementById(FIELD_IDS[index])?.focus();
+  }
+  function onFormKeydown(e: KeyboardEvent) {
+    if (e.key !== 'Enter') return;
+    const idx = FIELD_IDS.indexOf((e.target as HTMLElement)?.id);
+    if (idx === -1 || idx === FIELD_IDS.length - 1) return;
+    e.preventDefault();
+    focusField(idx + 1);
+  }
+
+  onMount(() => {
+    if (isPast || data?.id) return;
+    setTimeout(() => focusField(0), 350);
+  });
+
   $effect(() => {
     sf.resetAttachment();
     if (data?.id) {
@@ -110,7 +129,7 @@
   });
 </script>
 
-<form id="fuel-log-form" use:enhance onsubmit={(e) => e.preventDefault()}>
+<form id="fuel-log-form" use:enhance onsubmit={(e) => e.preventDefault()} onkeydown={onFormKeydown}>
   <fieldset class="flex flex-col gap-4" disabled={sf.processing}>
     {#if !suppliedVehicleId}
       <VehicleSelectField {form} {formData} vehicles={vehicleStore.vehicles ?? []} />
@@ -122,12 +141,18 @@
           <FormLabel description="Quanto hai pagato">Importo erogato (€)</FormLabel>
           <Input
             {...props}
+            id="fuel-cost"
             bind:value={$formData.cost}
             icon={Banknote}
             type="number"
+            inputmode="decimal"
+            enterkeyhint="next"
             step=".01"
             oninput={recalcRate}
           />
+          <Button type="button" variant="ghost" size="sm" class="self-end" onclick={() => focusField(1)}>
+            Avanti →
+          </Button>
         {/snippet}
       </Form.Control>
       <Form.FieldErrors />
@@ -139,12 +164,18 @@
           <FormLabel description="Quanti litri hai messo">Litri</FormLabel>
           <Input
             {...props}
+            id="fuel-litres"
             bind:value={$formData.fuelAmount}
             icon={Fuel}
             type="number"
+            inputmode="decimal"
+            enterkeyhint="next"
             step=".001"
             oninput={recalcRate}
           />
+          <Button type="button" variant="ghost" size="sm" class="self-end" onclick={() => focusField(2)}>
+            Avanti →
+          </Button>
         {/snippet}
       </Form.Control>
       <Form.FieldErrors />
@@ -156,9 +187,12 @@
           <FormLabel description="Obbligatorio">Contachilometri</FormLabel>
           <Input
             {...props}
+            id="fuel-odometer"
             bind:value={$formData.odometer}
             icon={CircleGauge}
             type="number"
+            inputmode="decimal"
+            enterkeyhint="done"
             step=".01"
           />
         {/snippet}
