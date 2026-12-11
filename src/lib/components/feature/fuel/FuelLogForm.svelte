@@ -36,7 +36,13 @@
     schema: fuelFormSchema(configs.dateFormat),
     validationMethod: 'onsubmit',
     onUpdated: async ({ form: f }) => {
-      if (!f.valid) return;
+      if (!f.valid) {
+        const msgs = Object.entries(f.errors ?? {}).map(
+          ([k, v]) => `${k}: ${Array.isArray(v) ? v.join(', ') : v}`
+        );
+        toast.error(msgs.join(' · ') || 'Controlla i campi del modulo');
+        return;
+      }
       if (!f.data.odometer) {
         toast.error('Inserisci il contachilometri');
         return;
@@ -150,9 +156,6 @@
             step=".01"
             oninput={recalcRate}
           />
-          <Button type="button" variant="ghost" size="sm" class="self-end" onclick={() => focusField(1)}>
-            Avanti →
-          </Button>
         {/snippet}
       </Form.Control>
       <Form.FieldErrors />
@@ -173,9 +176,6 @@
             step=".001"
             oninput={recalcRate}
           />
-          <Button type="button" variant="ghost" size="sm" class="self-end" onclick={() => focusField(2)}>
-            Avanti →
-          </Button>
         {/snippet}
       </Form.Control>
       <Form.FieldErrors />
