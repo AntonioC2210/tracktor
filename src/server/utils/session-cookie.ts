@@ -5,7 +5,7 @@ export function sessionCookieOptions(url: URL, httpMode: string, logout = false)
   return {
     path: '/',
     httpOnly: true,
-    secure: httpMode === 'https' || url.protocol === 'https:',
+    secure: httpMode === 'https',
     sameSite: 'lax' as const,
     maxAge: logout ? 0 : SESSION_MAX_AGE
   };
