@@ -7,7 +7,7 @@ export const load: PageServerLoad = async ({ cookies }) => {
   const isAuthDisabled = env.DISABLE_AUTH;
 
   if (isAuthDisabled) {
-    throw redirect(307, '/dashboard');
+    throw redirect(307, '/mobile');
   }
 
   const sessionToken = cookies.get('session');
@@ -22,7 +22,7 @@ export const load: PageServerLoad = async ({ cookies }) => {
   }
 
   if (user) {
-    throw redirect(307, '/dashboard');
+    throw redirect(307, '/mobile');
   }
 
   throw redirect(307, '/login');
