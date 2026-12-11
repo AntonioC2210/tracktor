@@ -26,12 +26,21 @@
 
   {#each vehicles as v (v.id)}
     <section class="bg-card border-border flex flex-col gap-3 rounded-3xl border p-4">
-      <h2 class="text-lg font-semibold">
-        {label(v)}
-        {#if v.licensePlate}
-          <span class="text-muted-foreground text-sm font-normal">({v.licensePlate})</span>
+      <div class="flex items-center gap-3">
+        {#if v.image}
+          <img
+            src={withBase(`/api/files/${v.image}`)}
+            alt={label(v)}
+            class="size-16 shrink-0 rounded-xl object-cover"
+          />
         {/if}
-      </h2>
+        <h2 class="text-lg font-semibold">
+          {label(v)}
+          {#if v.licensePlate}
+            <span class="text-muted-foreground block text-sm font-normal">{v.licensePlate}</span>
+          {/if}
+        </h2>
+      </div>
 
       <a
         href={withBase(`/fuel?vehicle=${v.id}&add=1`)}
