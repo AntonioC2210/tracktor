@@ -34,7 +34,7 @@
       </h2>
 
       <a
-        href={withBase(`/fuel?vehicle=${v.id}`)}
+        href={withBase(`/fuel?vehicle=${v.id}&add=1`)}
         class="flex items-center gap-4 rounded-2xl bg-primary p-5 text-primary-foreground"
       >
         <Fuel class="size-8" />
