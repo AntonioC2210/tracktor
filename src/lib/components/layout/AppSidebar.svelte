@@ -4,6 +4,7 @@
   import * as DropdownMenu from '#ui/dropdown-menu/index.js';
 
   import LayoutDashboard from '@lucide/svelte/icons/layout-dashboard';
+  import Smartphone from '@lucide/svelte/icons/smartphone';
   import Fuel from '@lucide/svelte/icons/fuel';
   import Wrench from '@lucide/svelte/icons/wrench';
   import Bell from '@lucide/svelte/icons/bell';
@@ -46,6 +47,12 @@
   };
 
   const NAV_ITEMS: NavItem[] = [
+    {
+      label: 'Telefono',
+      href: '/mobile',
+      icon: Smartphone,
+      group: m.nav_overview()
+    },
     {
       label: m.nav_dashboard(),
       href: '/dashboard',
