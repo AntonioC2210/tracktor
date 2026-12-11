@@ -5,6 +5,10 @@
   import Route from '@lucide/svelte/icons/route';
   import Gauge from '@lucide/svelte/icons/gauge';
   import type { Vehicle } from '#lib/domain/vehicle';
+  import { onMount } from 'svelte';
+  import { page } from '$app/state';
+  import FuelLogForm from '#feature/fuel/FuelLogForm.svelte';
+  import { sheetStore } from '#stores/sheet.svelte';
   import { fuelLogStore } from '#stores/fuel-log.svelte';
   import { chartStore } from '#stores/chart.svelte';
   import { ACCENT } from '#lib/helper/accent-color.helper';
@@ -26,6 +30,7 @@
     fuel_stat_spent,
     fuel_stat_avg_mileage,
     fuel_stat_entries,
+    fuel_add_title,
     widget_fuel_consumption_trend,
     widget_mileage_overview
   } from '#lib/paraglide/messages';
@@ -54,6 +59,11 @@
     return averages.reduce((sum, v) => sum + v, 0) / averages.length;
   });
   const totalEntries = $derived(fuelLogs.length);
+  onMount(() => {
+    if (page.url.searchParams.get('add') === '1') {
+      sheetStore.openSheet(FuelLogForm, fuel_add_title(), '');
+    }
+  });
 </script>
 
 <FeaturePageShell
