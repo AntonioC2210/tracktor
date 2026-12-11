@@ -1,7 +1,7 @@
 {
   "name": "Tracktor",
   "short_name": "Tracktor",
-  "start_url": "/",
+  "start_url": "/mobile",
   "display":"standalone",
   "theme_color": "#171717",
   "description": "Tracktor is an open-source web application for comprehensive vehicle management.",
